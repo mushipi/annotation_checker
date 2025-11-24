@@ -1,0 +1,26 @@
+server:
+  host: "127.0.0.1"
+  port: 8080
+  debug: true
+
+# Auto-annotation API URL (for re-annotation feature)
+auto_annotation_api_url: "http://127.0.0.1:8000"
+
+paths:
+  output_dir: "../auto_annotation/output"  # auto_annotation/output への相対パス
+  check_results_file: "./check_results/check_results.json"
+
+display:
+  thumbnail_size: 300  # ピクセル
+  max_display_size: 1280 # 詳細表示時の最大サイズ（長辺）
+  grid_columns: 4
+  mask_color: [0, 255, 0]  # 緑色（BGR形式）
+  mask_alpha: 0.5
+  bbox_color: [0, 0, 255]  # 赤色（BGR形式）
+  bbox_thickness: 2
+
+filters:
+  default_confidence_min: 0.0
+  default_status: "all"
+  default_sort_by: "timestamp"
+  default_sort_order: "desc"

@@ -1,0 +1,21 @@
+[project]
+name = "annotation-checker"
+version = "0.1.0"
+description = "SAM3 Auto-Annotation Result Checker Tool"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.109.0",
+    "uvicorn>=0.27.0",
+    "jinja2>=3.1.3",
+    "python-multipart>=0.0.9",
+    "pyyaml>=6.0.1",
+    "opencv-python>=4.9.0.80",
+    "pillow>=10.2.0",
+    "numpy>=1.26.3",
+    # HTTP client for calling auto_annotation API
+    "httpx>=0.26.0",
+]
+
+[dependency-groups]
+dev = []

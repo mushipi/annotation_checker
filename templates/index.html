@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>アノテーションチェックツール</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- ヘッダー -->
+        <header>
+            <h1>🔍 アノテーションチェックツール</h1>
+        </header>
+
+        <!-- 統計サマリー -->
+        <div class="statistics">
+            <div class="stat-item">
+                <span class="stat-label">総数</span>
+                <span class="stat-value" id="total-count">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">OK</span>
+                <span class="stat-value stat-ok" id="ok-count">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">NG</span>
+                <span class="stat-value stat-ng" id="ng-count">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">要確認</span>
+                <span class="stat-value stat-uncertain" id="uncertain-count">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">未確認</span>
+                <span class="stat-value stat-unchecked" id="unchecked-count">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">進捗率</span>
+                <span class="stat-value" id="progress">0%</span>
+            </div>
+        </div>
+
+        <!-- フィルタバー -->
+        <div class="filters">
+            <div class="filter-group">
+                <label>Confidence閾値: <span id="confidence-value">0.00</span></label>
+                <input type="range" id="confidence-slider" min="0" max="100" value="0" step="5">
+            </div>
+            <div class="filter-group">
+                <label>状態:</label>
+                <select id="status-filter">
+                    <option value="all">全て</option>
+                    <option value="unchecked">未確認のみ</option>
+                    <option value="ok">OKのみ</option>
+                    <option value="ng">NGのみ</option>
+                    <option value="uncertain">要確認のみ</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>ソート:</label>
+                <select id="sort-by">
+                    <option value="timestamp">日時</option>
+                    <option value="confidence">Confidence</option>
+                </select>
+                <select id="sort-order">
+                    <option value="desc">降順</option>
+                    <option value="asc">昇順</option>
+                </select>
+            </div>
+            <button id="export-btn" class="btn-export">📥 結果をエクスポート</button>
+        </div>
+
+        <!-- グリッド表示 -->
+        <div id="grid-container" class="grid">
+            <!-- JavaScriptで動的生成 -->
+        </div>
+
+        <!-- 詳細モーダル -->
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+
+                <div class="modal-image-container">
+                    <img id="modal-image" src="" alt="Annotation">
+                </div>
+
+                <div class="modal-controls">
+                    <button id="toggle-mask" class="btn-toggle active">マスク表示</button>
+                    <button id="toggle-bbox" class="btn-toggle active">bbox表示</button>
+                </div>
+
+                <div class="modal-info">
+                    <p><strong>画像ID:</strong> <span id="modal-image-id"></span></p>
+                    <p><strong>信頼度:</strong> <span id="modal-confidence"></span></p>
+                    <p><strong>日時:</strong> <span id="modal-timestamp"></span></p>
+                </div>
+
+                <div class="modal-comment">
+                    <label>コメント:</label>
+                    <textarea id="modal-comment-input" placeholder="品質に関するメモ..."></textarea>
+                </div>
+
+                <div class="modal-reannotate-settings"
+                    style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #eee;">
+                    <label>再アノテーション設定:</label>
+                    <div style="display: flex; gap: 10px; margin-top: 5px;">
+                        <input type="text" id="modal-prompt-input" placeholder="プロンプト (例: person)"
+                            style="flex-grow: 1;">
+                    </div>
+                    <p id="reannotate-status" style="margin-top: 5px; font-size: 0.9em; color: #666;"></p>
+                </div>
+
+                <div class="modal-actions">
+                    <button id="btn-ok" class="btn-action btn-ok">✓ OK (O)</button>
+                    <button id="btn-ng" class="btn-action btn-ng">✗ NG (N)</button>
+                    <button id="btn-uncertain" class="btn-action btn-uncertain">? 要確認 (U)</button>
+                    <button id="btn-reannotate" class="btn-action btn-secondary"
+                        style="margin-left: auto;">再アノテーション</button>
+                </div>
+
+                <div class="modal-navigation">
+                    <button id="btn-prev" class="btn-nav">← 前へ</button>
+                    <button id="btn-next" class="btn-nav">次へ →</button>
+                </div>
+
+                <details class="modal-json">
+                    <summary>JSON詳細</summary>
+                    <pre id="modal-json-data"></pre>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
